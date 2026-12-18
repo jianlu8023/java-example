@@ -18,7 +18,7 @@ public class RequestLogAdvice {
     private static final ThreadLocal<Long> START_TIME = new ThreadLocal<>();
 
     // 定义一个切入点
-    @Pointcut("@annotation(com.github.jianlu8023.format.annotation.RequestLog)")
+    @Pointcut("@annotation(com.github.jianlu8023.format.annotation.EnableRequestLog)")
     public void pointCut() {
     }
 
