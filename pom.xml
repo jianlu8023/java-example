@@ -34,6 +34,7 @@
         <module>jsp-example</module>
         <module>logging-example</module>
         <module>properties-load-example</module>
+        <module>thymeleaf-example</module>
     </modules>
 
     <properties>

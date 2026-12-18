@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: thymeleaf-example
+  profiles:
+    active: base,log,thymeleaf
