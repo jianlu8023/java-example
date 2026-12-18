@@ -76,10 +76,6 @@
         <!--latest-->
         <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
 
-        <grpc.version>1.26.0</grpc.version>
-        <protobuf.plugin.version>0.6.1</protobuf.plugin.version>
-        <protoc.version>3.5.1</protoc.version>
-        <mysql-connector-j.version>8.0.33</mysql-connector-j.version>
         <dynamic-datasource-spring-boot-starter.version>4.3.0</dynamic-datasource-spring-boot-starter.version>
         <pagehelper-spring-boot-starter.version>2.1.0</pagehelper-spring-boot-starter.version>
         <random-beans.version>3.9.0</random-beans.version>
