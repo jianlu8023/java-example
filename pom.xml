@@ -35,6 +35,7 @@
         <module>logging-example</module>
         <module>properties-load-example</module>
         <module>thymeleaf-example</module>
+        <module>utils-example</module>
     </modules>
 
     <properties>
