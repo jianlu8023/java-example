@@ -37,6 +37,7 @@
         <module>thymeleaf-example</module>
         <module>utils-example</module>
         <module>redis-example</module>
+        <module>mybatisplus-batch-example</module>
     </modules>
 
     <properties>
