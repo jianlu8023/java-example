@@ -2,7 +2,6 @@ networks:
   java-example:
     name: "net_java_example"
     ipam:
-      driver: bridge
       config:
         - subnet: 10.0.20.0/24
           gateway: 10.0.20.254

@@ -1,0 +1,19 @@
+server:
+  port: 8093
+  servlet:
+    context-path: /dynamicDataSource
+logging:
+  level:
+    com.baomidou: debug
+    com.github.jianlu8023.dynamicdatasourceexample: debug
+  config: classpath:logback-dev.xml
+  file:
+    path: ./logs
+
+spring:
+  banner:
+    charset: UTF-8
+  main:
+    banner-mode: console
+  application:
+    name: dynamic-datasource-example

@@ -38,6 +38,7 @@
         <module>utils-example</module>
         <module>redis-example</module>
         <module>mybatisplus-batch-example</module>
+        <module>dynamic-datasource-example</module>
     </modules>
 
     <properties>
