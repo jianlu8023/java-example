@@ -166,7 +166,7 @@
         </repository>
         <repository>
             <id>jitpack</id>
-            <url>https://gitpack.io</url>
+            <url>https://jitpack.io</url>
             <releases>
                 <enabled>true</enabled>
             </releases>

@@ -19,13 +19,13 @@
     <version>1.0.0-ALPHA</version>
 
     <packaging>pom</packaging>
-    
+
     <name>java-example</name>
 
     <description>jianlu's java examples</description>
 
     <modules>
-<module>format-spring-boot-starter</module>
+        <module>format-spring-boot-starter</module>
         <module>mock-spring-boot-starter</module>
     </modules>
 
@@ -720,7 +720,7 @@
         <!-- jitpack-repo -->
         <repository>
             <id>jitpack</id>
-            <url>https://gitpack.io</url>
+            <url>https://jitpack.io</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
