@@ -16,7 +16,7 @@
 
     <groupId>com.github.jianlu8023</groupId>
     <artifactId>java-example</artifactId>
-    <version>1.0.0-ALPHA</version>
+    <version>${revision}</version>
 
     <packaging>pom</packaging>
 
@@ -27,6 +27,7 @@
     <modules>
         <module>format-spring-boot-starter</module>
         <module>mock-spring-boot-starter</module>
+        <module>normal-maven-project</module>
     </modules>
 
     <properties>
@@ -110,7 +111,9 @@
         <mybatis-generator-maven-plugin.version>1.4.2</mybatis-generator-maven-plugin.version>
 
         <!-- 内部模块版本 -->
-        <revision>1.0.0-ALPHA</revision>
+        <revision>1.0.0.ALPHA</revision>
+        <snakeyaml.version>2.2</snakeyaml.version>
+        <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -333,6 +336,12 @@
                 <artifactId>okhttp</artifactId>
                 <version>${okhttp.version}</version>
             </dependency>
+            <!--snakeyaml-->
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${snakeyaml.version}</version>
+            </dependency>
             <!--jsoup-->
             <dependency>
                 <groupId>org.jsoup</groupId>
@@ -393,6 +402,36 @@
                 <version>${os-maven-plugin.version}</version>
             </extension>
         </extensions>
+
+        <plugins>
+            <!-- flatten-maven-plugin：解析 ${revision} 等 CI 友好版本占位符，
+                 生成 .flattened-pom.xml 用于 install/deploy，避免发布产物中残留字面量 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${flatten-maven-plugin.version}</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
 
         <pluginManagement>
 
