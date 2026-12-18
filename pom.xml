@@ -32,6 +32,7 @@
         <module>docker-deploy-example</module>
         <module>ipfs-example</module>
         <module>jsp-example</module>
+        <module>logging-example</module>
     </modules>
 
     <properties>
