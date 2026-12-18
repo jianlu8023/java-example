@@ -30,6 +30,7 @@
         <module>normal-maven-project</module>
         <module>call-https-example</module>
         <module>docker-deploy-example</module>
+        <module>ipfs-example</module>
     </modules>
 
     <properties>
