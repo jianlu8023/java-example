@@ -19,13 +19,14 @@
     <version>1.0.0-ALPHA</version>
 
     <packaging>pom</packaging>
-    
+
     <name>java-example</name>
 
     <description>jianlu's java examples</description>
 
     <modules>
-
+        <module>format-spring-boot-starter</module>
+        <module>mock-spring-boot-starter</module>
     </modules>
 
     <properties>
@@ -75,10 +76,6 @@
         <!--latest-->
         <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
 
-        <grpc.version>1.26.0</grpc.version>
-        <protobuf.plugin.version>0.6.1</protobuf.plugin.version>
-        <protoc.version>3.5.1</protoc.version>
-        <mysql-connector-j.version>8.0.33</mysql-connector-j.version>
         <dynamic-datasource-spring-boot-starter.version>4.3.0</dynamic-datasource-spring-boot-starter.version>
         <pagehelper-spring-boot-starter.version>2.1.0</pagehelper-spring-boot-starter.version>
         <random-beans.version>3.9.0</random-beans.version>
@@ -719,7 +716,7 @@
         <!-- jitpack-repo -->
         <repository>
             <id>jitpack</id>
-            <url>https://gitpack.io</url>
+            <url>https://jitpack.io</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
