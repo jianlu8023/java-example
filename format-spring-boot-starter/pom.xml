@@ -59,22 +59,42 @@
 
 
     <dependencies>
-        <!-- spring-boot-starter-web 已包含 spring-boot-starter -->
+        <!-- Spring Boot 核心 + 自动配置支持（@ConditionalOnWebApplication 等），业界 starter 惯例基座 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter</artifactId>
         </dependency>
-        
+
+        <!-- Web MVC 编程模型（ResponseBodyAdvice、@RestControllerAdvice、HandlerMethod 等），
+             不引入 starter-web，避免强制传递 Tomcat/Logback 给使用方 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+        </dependency>
+
+        <!-- 序列化支持（ResponseAdvice / ServletUtils 直接使用），版本由 Boot BOM 管理 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- Servlet API：运行期由容器（tomcat/jetty/undertow）提供，仅编译期需要 -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- AOP 支持（RequestLogAdvice 的 @Aspect） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
-        </dependency>
-        
-        <!-- 如果需要 AOP 功能 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
     </dependencies>
 
