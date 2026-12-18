@@ -31,6 +31,7 @@
         <module>call-https-example</module>
         <module>docker-deploy-example</module>
         <module>ipfs-example</module>
+        <module>jsp-example</module>
     </modules>
 
     <properties>
