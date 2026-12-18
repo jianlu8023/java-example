@@ -1,0 +1,56 @@
+// package com.github.jianlu8023.format.health;
+
+// import org.springframework.boot.actuate.health.*;
+// import org.springframework.boot.autoconfigure.condition.*;
+// import org.springframework.stereotype.*;
+//
+// import java.net.*;
+
+// @Component
+// @ConditionalOnProperty(name = "format.health.service.enabled", havingValue = "true", matchIfMissing = true)
+// public class ExternalServiceHealthIndicator implements HealthIndicator {
+//
+//     // Configuration for external service URL to check
+//     private static final String EXTERNAL_SERVICE_URL = "https://httpbin.org/get";
+//     private static final int TIMEOUT_MS = 5000;
+//
+//     @Override
+//     public Health health() {
+//         // Check external service connectivity
+//         boolean isServiceUp = checkExternalServiceConnectivity();
+//
+//         if (isServiceUp) {
+//             return Health.up()
+//                            .withDetail("external-service", "Available")
+//                            .withDetail("endpoint", EXTERNAL_SERVICE_URL)
+//                            .build();
+//         } else {
+//             return Health.down()
+//                            .withDetail("external-service", "Unavailable")
+//                            .withDetail("endpoint", EXTERNAL_SERVICE_URL)
+//                            .build();
+//         }
+//     }
+//
+//     /**
+//      * Check external service connectivity
+//      *
+//      * @return true if external service is accessible, false otherwise
+//      */
+//     private boolean checkExternalServiceConnectivity() {
+//         try {
+//             URL url = new URL(EXTERNAL_SERVICE_URL);
+//             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+//             connection.setRequestMethod("GET");
+//             connection.setConnectTimeout(TIMEOUT_MS);
+//             connection.setReadTimeout(TIMEOUT_MS);
+//
+//             int responseCode = connection.getResponseCode();
+//             // Consider service up if we get a successful response (2xx)
+//             return responseCode >= 200 && responseCode < 300;
+//         } catch (Exception e) {
+//             // Service is considered down if we can't connect or any other error occurs
+//             return false;
+//         }
+//     }
+// }

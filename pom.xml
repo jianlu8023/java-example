@@ -25,7 +25,8 @@
     <description>jianlu's java examples</description>
 
     <modules>
-
+<module>format-spring-boot-starter</module>
+        <module>mock-spring-boot-starter</module>
     </modules>
 
     <properties>
