@@ -29,6 +29,7 @@
         <module>mock-spring-boot-starter</module>
         <module>normal-maven-project</module>
         <module>call-https-example</module>
+        <module>docker-deploy-example</module>
     </modules>
 
     <properties>

@@ -1,0 +1,19 @@
+version: "3.9"
+
+networks:
+  basic:
+    name: "basic"
+
+services:
+  deployment:
+    # 纯镜像部署：lib/config 已打进镜像（见 Dockerfile），不再挂载宿主机目录
+    # 镜像需先通过 Makefile 构建：make build
+    image: java-demo-docker-deployment:1.0.0
+    ports:
+      - "8080:8080"
+    networks:
+      - basic
+    restart: always
+    volumes:
+      # 仅挂载日志目录，便于宿主机查看/收集日志（容器内日志路径为 /usr/share/app/logs）
+      - ./logs:/usr/share/app/logs
