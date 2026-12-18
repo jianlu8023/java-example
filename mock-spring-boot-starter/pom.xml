@@ -21,6 +21,28 @@
     <name>mock-spring-boot-starter</name>
     <description>Myself mock spring boot starter</description>
 
+    <url>https://github.com/jianlu8023/mock-spring-boot-starter</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Jian Lu</name>
+            <email>jianlu8023@gmail.com</email>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:git://github.com/jianlu8023/mock-spring-boot-starter.git</connection>
+        <developerConnection>scm:git:ssh://github.com/jianlu8023/mock-spring-boot-starter.git</developerConnection>
+        <url>https://github.com/jianlu8023/mock-spring-boot-starter</url>
+    </scm>
+
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -45,12 +67,13 @@
             <version>${spring-boot.version}</version>
         </dependency>
 
+        <!-- 仅使用 slf4j-api（@Slf4j 编译期依赖），日志实现由使用方提供，
+             不强制传递 logback 给使用方 -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-logging</artifactId>
-            <version>${spring-boot.version}</version>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
         </dependency>
-        
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
