@@ -28,6 +28,7 @@
         <module>format-spring-boot-starter</module>
         <module>mock-spring-boot-starter</module>
         <module>normal-maven-project</module>
+        <module>call-https-example</module>
     </modules>
 
     <properties>
@@ -40,7 +41,7 @@
         <os-maven-plugin.version>1.5.0.Final</os-maven-plugin.version>
         <protoc.version>3.5.1</protoc.version>
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <hutool-all.version>5.8.25</hutool-all.version>
+        <hutool-all.version>5.8.29</hutool-all.version>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
         <junit.version>4.11</junit.version>
@@ -330,7 +331,7 @@
                 <artifactId>sqlite-jdbc</artifactId>
                 <version>${sqlite-jdbc.version}</version>
             </dependency>
-            <!--okhttp-->
+            <!--okhttp 4.x（Kotlin 实现，依赖 kotlin-stdlib，兼容 Java 8）-->
             <dependency>
                 <groupId>com.squareup.okhttp3</groupId>
                 <artifactId>okhttp</artifactId>
