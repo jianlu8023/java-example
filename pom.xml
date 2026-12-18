@@ -39,6 +39,7 @@
         <module>redis-example</module>
         <module>mybatisplus-batch-example</module>
         <module>dynamic-datasource-example</module>
+        <module>grpc-example</module>
     </modules>
 
     <properties>
