@@ -1,0 +1,8 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /client
+
+grpc:
+  ip: 127.0.0.1
+  port: 9092

@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    dynamic:
+      aop:
+        enabled: true
+      primary: master
+      datasource:
+        # 主库：写操作（示例中批量插入 user 表）
+        master:
+          url: jdbc:p6spy:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:dynamic_master}
+          driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+          username: ${MYSQL_USER:root}
+          password: ${MYSQL_PASSWORD:mysql123}
+        # 从库：读操作（示例中查询 file 表），指向独立的 dynamic_slave 库
+        # 以体现 dynamic-datasource 的多数据源路由能力（读写分离语义）
+        slave:
+          url: jdbc:p6spy:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_SLAVE_DB:dynamic_slave}
+          driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+          username: ${MYSQL_USER:root}
+          password: ${MYSQL_PASSWORD:mysql123}
+
+mybatis-plus:
+  global-config:
+    banner: false
+  # XML 位于 mapper/db1/、mapper/db2/ 子目录，必须用 ** 通配
+  mapper-locations: classpath*:/mapper/**/*.xml

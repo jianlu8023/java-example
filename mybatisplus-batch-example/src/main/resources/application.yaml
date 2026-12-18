@@ -1,0 +1,30 @@
+server:
+  port: 8092
+  servlet:
+    context-path: /mp
+
+spring:
+  application:
+    name: mybatisplus-batch-example
+  datasource:
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    url: jdbc:p6spy:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:basic}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:}
+  sql:
+    init:
+      schema-locations: classpath:db/basic.sql
+      data-locations: classpath:db/basic-data.sql
+      mode: always
+
+mybatis-plus:
+  global-config:
+    banner: false
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+logging:
+  level:
+    com.github.jianlu8023.mybatisplusbatchexample: debug
+  config: classpath:logback-dev.xml
+  file:
+    path: ./logs

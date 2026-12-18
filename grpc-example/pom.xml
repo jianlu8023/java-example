@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.github.jianlu8023</groupId>
+        <artifactId>java-example</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>grpc-example</artifactId>
+    <packaging>pom</packaging>
+
+    <name>grpc-example</name>
+    <description>
+        use server|client|proto modules example grpc
+    </description>
+
+    <modules>
+        <module>grpc-example-client</module>
+        <module>grpc-example-proto</module>
+        <module>grpc-example-server</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- grpc-java 1.26.0 生成的 *ServiceGrpc 依赖旧版 netty 内部 API：
+                 父 POM（spring-boot-dependencies 2.7.18）将 netty 管理到 4.1.101.Final，
+                 该版本 AbstractHttp2Headers.isEmpty() 抛 UnsupportedOperationException，
+                 导致 grpc 1.26.0 响应回写失败（HTTP 500）。
+                 此处导入 netty-bom 4.1.43.Final（grpc-netty 1.26.0 声明的最低兼容版本）覆盖父级管理版本。 -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>4.1.43.Final</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- grpc代码生成插件：生成代码输出到 src/main/java（与 proto 源文件同目录管理） -->
+                <plugin>
+                    <groupId>org.xolstice.maven.plugins</groupId>
+                    <artifactId>protobuf-maven-plugin</artifactId>
+                    <version>${protobuf-maven-plugin.version}</version>
+                    <configuration>
+                        <protoSourceRoot>src/main/resources/proto</protoSourceRoot>
+                        <protocArtifact>com.google.protobuf:protoc:${protoc.version}:exe:${os.detected.classifier}
+                        </protocArtifact>
+                        <pluginId>grpc-java</pluginId>
+                        <pluginArtifact>io.grpc:protoc-gen-grpc-java:${grpc.version}:exe:${os.detected.classifier}
+                        </pluginArtifact>
+                        <outputDirectory>${project.basedir}/src/main/java</outputDirectory>
+                        <clearOutputDirectory>false</clearOutputDirectory>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>compile</goal>
+                                <goal>compile-custom</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>

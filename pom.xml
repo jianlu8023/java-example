@@ -16,7 +16,7 @@
 
     <groupId>com.github.jianlu8023</groupId>
     <artifactId>java-example</artifactId>
-    <version>1.0.0-ALPHA</version>
+    <version>${revision}</version>
 
     <packaging>pom</packaging>
 
@@ -27,6 +27,20 @@
     <modules>
         <module>format-spring-boot-starter</module>
         <module>mock-spring-boot-starter</module>
+        <module>normal-maven-project</module>
+        <module>call-https-example</module>
+        <module>docker-deploy-example</module>
+        <module>ipfs-example</module>
+        <module>jsp-example</module>
+        <module>logging-example</module>
+        <module>properties-load-example</module>
+        <module>thymeleaf-example</module>
+        <module>utils-example</module>
+        <module>redis-example</module>
+        <module>mybatisplus-batch-example</module>
+        <module>dynamic-datasource-example</module>
+        <module>grpc-example</module>
+        <module>integration-example</module>
     </modules>
 
     <properties>
@@ -39,7 +53,7 @@
         <os-maven-plugin.version>1.5.0.Final</os-maven-plugin.version>
         <protoc.version>3.5.1</protoc.version>
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <hutool-all.version>5.8.25</hutool-all.version>
+        <hutool-all.version>5.8.29</hutool-all.version>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
         <junit.version>4.11</junit.version>
@@ -110,7 +124,9 @@
         <mybatis-generator-maven-plugin.version>1.4.2</mybatis-generator-maven-plugin.version>
 
         <!-- 内部模块版本 -->
-        <revision>1.0.0-ALPHA</revision>
+        <revision>1.0.0.ALPHA</revision>
+        <snakeyaml.version>2.2</snakeyaml.version>
+        <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -327,11 +343,17 @@
                 <artifactId>sqlite-jdbc</artifactId>
                 <version>${sqlite-jdbc.version}</version>
             </dependency>
-            <!--okhttp-->
+            <!--okhttp 4.x（Kotlin 实现，依赖 kotlin-stdlib，兼容 Java 8）-->
             <dependency>
                 <groupId>com.squareup.okhttp3</groupId>
                 <artifactId>okhttp</artifactId>
                 <version>${okhttp.version}</version>
+            </dependency>
+            <!--snakeyaml-->
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${snakeyaml.version}</version>
             </dependency>
             <!--jsoup-->
             <dependency>
@@ -393,6 +415,36 @@
                 <version>${os-maven-plugin.version}</version>
             </extension>
         </extensions>
+
+        <plugins>
+            <!-- flatten-maven-plugin：解析 ${revision} 等 CI 友好版本占位符，
+                 生成 .flattened-pom.xml 用于 install/deploy，避免发布产物中残留字面量 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${flatten-maven-plugin.version}</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
 
         <pluginManagement>
 

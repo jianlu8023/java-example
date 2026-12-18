@@ -54,6 +54,9 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Maven flatten plugin ###
+.flattened-pom.xml
+
 ### Project Workspace ###
 logs/
 *.log

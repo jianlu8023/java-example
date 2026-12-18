@@ -1,0 +1,16 @@
+# 构建上下文排除：.git、构建产物、AI 工作区、IDE 文件
+.git
+.gitignore
+**/target
+ai_workspace
+.idea
+*.iml
+*.iws
+*.ipr
+.vscode
+logs
+*.log
+Dockerfile
+.dockerignore
+docker-compose.yaml
+Makefile
